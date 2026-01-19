@@ -50,13 +50,13 @@ export default function Signup() {
             <form onSubmit={handleSubmit}>
                 {error && <p style={{ color: 'red' }}>{error}</p>}
                 <div className="mb-3">
-                    <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" required className="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-zinc-950 dark:text-gray-200 rounded-md p-3" />
+                    <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="JianYang" required className="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-zinc-950 dark:text-gray-200 rounded-md p-3" />
                 </div>
                 <div className="mb-3">
-                    <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required className="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-zinc-950 dark:text-gray-200 rounded-md p-3" />
+                    <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="example@email.com" required className="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-zinc-950 dark:text-gray-200 rounded-md p-3" />
                 </div>
                 <div className="mb-3">
-                    <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" type="password" required className="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-zinc-950 dark:text-gray-200 rounded-md p-3" />
+                    <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="●●●●●●●●●" type="password" required className="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-zinc-950 dark:text-gray-200 rounded-md p-3" />
                 </div>
                 <div className="mb-4">
                     <button type="submit" className="w-full py-3 bg-emerald-500 text-white rounded-md hover:bg-emerald-700 transition">Login</button>
