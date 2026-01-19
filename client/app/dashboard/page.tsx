@@ -49,20 +49,29 @@ export default function Dashboard() {
   if (error) return <p>{error}</p>
 
   return (
-    <div className="w-full mx-auto px-4 py-6">
+    <main className="w-full mx-auto px-4 py-6">
       {/* header */}
-      <header>
+      <header className="border-none mx-auto bg-white dark:bg-neutral-900 rounded-lg shadow-md">
         {/* music stuff navigator */}
-        <div className="pb-4 md:pb-8 flex justify-between items-cente">
-          {/* Linking */}
-          <Link href="/tracks" className="text-md font-medium text-zinc-700 hover:text-emerald-500 dark:text-gray-300 dark:hover:text-emerald-400">Tracks</Link>
-          <Link href="/artists" className="text-md font-medium text-zinc-700 hover:text-emerald-500 dark:text-gray-300 dark:hover:text-emerald-400">Artists</Link>
-          <Link href="/albums" className="text-md font-medium text-zinc-700 hover:text-emerald-500 dark:text-gray-300 dark:hover:text-emerald-400">Albums</Link>
-          <Link href="/albums" className="text-md font-medium text-zinc-700 hover:text-emerald-500 dark:text-gray-300 dark:hover:text-emerald-400">Me</Link>
-          <button onClick={logout} className="text-md font-medium text-zinc-700 hover:text-emerald-500 dark:text-gray-300 dark:hover:text-emerald-400">logout</button>
+        <div className="mx-auto px-4 py-2 flex justify-between items-center">
+          {/* Links*/}
+          <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
+            <Link href="/tracks" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Tracks</Link>
+          </div>
+          <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
+            <Link href="/artists" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Artists</Link>
+          </div>
+          <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
+            <Link href="/albums" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Albums</Link>
+          </div>
+          <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
+            <Link href="/user" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Me</Link>
+          </div>
+          
+          <button onClick={logout} className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">logout</button>
         </div>
       </header>
-    </div>
+    </main>
     
   );
 }
