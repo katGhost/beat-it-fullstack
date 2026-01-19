@@ -19,21 +19,16 @@ export const metadata: Metadata = {
   description: "Where your music lives",
 };
 
-
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   
   return (
     <html>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-
         <AuthProvider>
           <ClientShell>
             {children}
           </ClientShell>
         </AuthProvider>
-        
-        
       </body>
     </html>
   );
