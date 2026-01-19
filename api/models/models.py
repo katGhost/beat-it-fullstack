@@ -22,15 +22,30 @@ class SpotifyAccount(db.Model):
     __tablename__ = 'spotify_accounts'
 
     id = db.Column(db.Integer, primary_key=True)
-    spotify_user_id = db.Column(db.Integer)
+    spotify_user_id = db.Column(db.String, unique=True, nullable=False)
     access_token = db.Column(db.String, nullable=False)
     refresh_token = db.Column(db.String, nullable=False)
-    expires_at = db.Column(db.DateTime, server_default=text('TIMESTAMP'))
-    created_at = db.Column(db.DateTime, server_default=text('CURRENT_TIMESTAMP'))
-    updated_at = db.Column(db.DateTime, server_default=text('TIMESTAMP'))
+    expires_at = db.Column(db.DateTime, nullable=False)
+    created_at = db.Column(
+        db.DateTime, 
+        server_default=text('CURRENT_TIMESTAMP')
+    )
+    updated_at = db.Column(
+        db.DateTime,
+        server_default=text('TIMESTAMP'),
+       onupdate=text('CURRENT_TIMESTAMP')
+    )
 
     # Relationships
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    user_id = db.Column(
+        db.Integer, 
+        db.ForeignKey('users.id'), 
+        nullable=False, 
+        index=True
+    )
+
+    user = db.relationship("User", backref="spotify_account", uselist=False)
+
 
 
 """Artist"""
@@ -44,6 +59,7 @@ class Artist(db.Model):
 
     def __repr__(self):
         return f'<Artist {self.artist_name}>'
+
 
 
 """Album"""
