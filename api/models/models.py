@@ -17,6 +17,22 @@ class User(db.Model, UserMixin):
         return f'<User: {self.username}>'
 
 
+"""Spotify Account"""
+class SpotifyAccount(db.Model):
+    __tablename__ = 'spotify_accounts'
+
+    id = db.Column(db.Integer, primary_key=True)
+    spotify_user_id = db.Column(db.Integer)
+    access_token = db.Column(db.String, nullable=False)
+    refresh_token = db.Column(db.String, nullable=False)
+    expires_at = db.Column(db.DateTime, server_default=text('TIMESTAMP'))
+    created_at = db.Column(db.DateTime, server_default=text('CURRENT_TIMESTAMP'))
+    updated_at = db.Column(db.DateTime, server_default=text('TIMESTAMP'))
+
+    # Relationships
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+
+
 """Artist"""
 class Artist(db.Model):
     __tablename__ = 'artists'
