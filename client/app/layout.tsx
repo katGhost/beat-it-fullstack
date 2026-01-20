@@ -3,6 +3,7 @@ import { AuthProvider } from '../context/AuthContext';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ClientShell from '../app/ClientShell';
+import AudioPlayback from "@/components/AudioPlaybackCard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

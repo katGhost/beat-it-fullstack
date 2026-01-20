@@ -3,12 +3,14 @@
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
+import AudioPlayback from '../components/AudioPlaybackCard';
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { token, logout } = useAuth();
 
   const isAuthPage = pathname.startsWith('/auth');
+  const showPlayer = token && !isAuthPage;
 
   return (
     <>
@@ -42,8 +44,18 @@ export default function ClientShell({ children }: { children: React.ReactNode })
           )}
         </nav>
       )}
+      <main>
+        {children}
+      </main>
 
-      {children}
+      {/* Persistent player — NOT conditional */}
+      { showPlayer && (
+        <footer className="fixed bottom-0 left-0 right-0 z-50 border-t bg-zinc-900">
+          <AudioPlayback />
+        </footer>
+      )}
+      
+      
     </>
   );
 }
