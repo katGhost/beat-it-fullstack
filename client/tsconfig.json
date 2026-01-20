@@ -22,7 +22,8 @@
       "@/*": ["./*"],
       "@components/*": ["../components/*"],
       "@lib/*": ["../lib/*"],
-      // "@utils/*": ["utils/*"]
+      "@context/*": ["../context/*"],
+      "@stores/*": ["../stores/*"]
     }
   },
   "include": [
