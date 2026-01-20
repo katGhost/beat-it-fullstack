@@ -26,7 +26,6 @@ def signup():
     email = data.get('email')
     password = data.get('password')
     
-
     if not username or not email or not password:
         return jsonify({'msg': 'All fields are required!'}), 400
     
@@ -38,16 +37,12 @@ def signup():
     # hash
     hash = bcrypt.generate_password_hash(password).decode("utf-8")
     
-    
     # create new user
     new_user = User(username=username, email=email, password_hash=hash) #type: ignore
 
     # add new user to the db
     db.session.add(new_user)
     db.session.commit()
-
-    # Give user access token
-    #access_token = create_access_token(identity=str(new_user.id))
 
     # JSON data
     return jsonify({
@@ -96,6 +91,20 @@ def login():
     else:
         return jsonify({'msg': 'Login failed'}), 401
 
+
+"""Spotify authorization"""
+@auth.route('/spotify-login')
+def login_w_spotify():
+    return jsonify({'msg': 'Logged in with Spotify!'})
+
+# get the OAuth access_token
+def get_oauth_access_token():
+    return jsonify({})
+
+# callback
+@auth.route('/callback', methods=['GET'])
+def callback():
+    return jsonify({})
 
 
 """Logout"""
