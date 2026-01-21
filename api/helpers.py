@@ -11,6 +11,7 @@ DEEZER_TOKEN_URL = 'https://connect.deezer.com/oauth/access_token.php'
 
 # Audiomack API endpoints // no tokens required
 AUDIOMACK_AUTH_URL = 'https://www.audiomack.com/oauth/authorize'
+# AUDIOMACK_URL
 
 
 # OAuth providers config
