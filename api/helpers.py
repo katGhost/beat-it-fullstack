@@ -1,3 +1,5 @@
+
+"""Environment variables and constants for OAuth providers"""
 # Spotify API endpoints
 SPOTIFY_AUTH_URL = 'https://accounts.spotify.com/authorize'
 SPOTIFY_TOKEN_URL = 'https://accounts.spotify.com/api/token'

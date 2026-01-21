@@ -137,14 +137,16 @@ def oauth_login(provider):
         'provider': provider
     })
 
+
+# callback
+@auth.route('/callback/<provider>', methods=['GET'])
+def callback():
+    return jsonify({})
+
 # get the OAuth access_token
 def get_oauth_access_token():
     return jsonify({})
 
-# callback
-@auth.route('/callback', methods=['GET'])
-def callback():
-    return jsonify({})
 
 
 """Logout"""
