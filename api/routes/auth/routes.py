@@ -9,19 +9,6 @@ from urllib.parse import urlencode
 from api.helpers import PROVIDERS
 from api.routes.auth import auth
 
-"""@auth.route('/users', methods=['GET'])
-@jwt_required()
-def get_name():
-    #username = request.form.get('')
-    user_id = get_jwt_identity()
-    user = User.query.filter_by(id=user_id).first()
-
-    #check if any user exists
-    if not user:
-        return jsonify({'msg': 'No user added yet'})
-    else:
-        return jsonify({'msg': 'User found', 'username': User.username})"""
-
 
 # Register/Signup route
 @auth.route('/signup', methods=['POST'])
