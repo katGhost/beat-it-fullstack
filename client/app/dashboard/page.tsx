@@ -9,7 +9,7 @@ import AudioPlayback from '@/components/AudioPlaybackCard';
 
 
 export default function Dashboard() {
-  const [message, setMessage] = useState<string>("loading...");
+  //const [message, setMessage] = useState<string>("loading...");
   const [error, setError] = useState<string>('');
   const [checkingAuth, setCheckingAuth] = useState('');
   const router = useRouter();
@@ -25,7 +25,7 @@ export default function Dashboard() {
     const fetchUserData = async () => {
       try{
         const res = await api.get('/api/home');
-        setMessage(res.data.message);
+        console.log(res.data.message);
       }
       catch (err: any)
       {
