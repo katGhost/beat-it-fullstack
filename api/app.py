@@ -1,5 +1,5 @@
 import os
-from flask import Flask
+from flask import Flask, request, jsonify
 from flask_cors import CORS
 from api.extensions import db, migrate, jwt
 from api.routes.core import core
@@ -15,7 +15,28 @@ def create_app():
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     # Enable cors
-    CORS(app, supports_credentials=True, origins=["http://localhost:3000"])
+    CORS(
+        app,
+        supports_credentials=True, 
+        resources={
+            r"/api/*": {"origins": "http://localhost:3000"},
+            r"/auth/login": {"origins": "http://localhost:3000"},
+        },
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+    )
+
+    """@app.before_request
+    def before_request():
+        headers = {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+            'Access-Control-Allow-Headers': ['Content-Type', 'Authorization']
+        }
+
+        if request.method.lower == 'options':
+            return jsonify({headers}), 200"""
+
 
     # Initializations
     db.init_app(app)

@@ -1,10 +1,9 @@
 from flask import request, redirect, url_for, session, g, jsonify
 from api.extensions import jwt, db, bcrypt
-from api.wsgi import app
 from api.models.models import User
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity, get_jwt
 import os
-import secrets, json, string
+import secrets, string
 from urllib.parse import urlencode
 from api.helpers import PROVIDERS
 from api.routes.auth import auth
@@ -84,7 +83,7 @@ def login():
         return jsonify({'msg': 'Login failed'}), 401
 
 """Spotify authorization"""
-@auth.route('/auth/login/<provider>', methods=['GET'])
+@auth.route('/oauth/<provider>', methods=['GET'])
 #@jwt_required()
 def oauth_login(provider):
     provider = provider.lower()
