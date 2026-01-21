@@ -106,7 +106,7 @@ def oauth_login(provider):
     REDIRECT_URI = os.getenv(f'{provider.upper()}_REDIRECT_URI')
 
     if not CLIENT_ID or not REDIRECT_URI:
-        return jsonify({''
+        return jsonify({
             'error': 'Client credentials are not set properly.'
         }), 500
     
