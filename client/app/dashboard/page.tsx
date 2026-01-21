@@ -50,10 +50,33 @@ export default function Dashboard() {
   if (error) return <p>{error}</p>
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <div className="flex-1 px-4 py-6">
+    <div className="min-h-screen">
+      {/* You and search navigator */}
+      <div className="flex-1 px-4 py-4">
+        <div className="mx-auto bg-white dark:bg-neutral-900 rounded-lg shadow-md">
+          <div className="flex items-center justify-between px-4 py-2">
+            <Link
+              href="/user"
+              className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300"
+            >
+              Me
+            </Link>
+
+            <button
+              onClick={logout}
+              className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      {/* Music navigator */}
+      <div className="mx-auto px-4 py-2 flex justify-between items-center">
         {/* header */}
-        <header className="border-none mx-auto bg-white dark:bg-neutral-900 rounded-lg shadow-md">
+        <div className="border-none mx-auto bg-white dark:bg-neutral-900 rounded-lg shadow-md">
           {/* music stuff navigator */}
           <div className="mx-auto px-4 py-2 flex justify-between items-center">
             {/* Links*/}
@@ -67,12 +90,13 @@ export default function Dashboard() {
               <Link href="/albums" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Albums</Link>
             </div>
             <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
-              <Link href="/user" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Me</Link>
+              <Link href="/albums" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Spotify</Link>
             </div>
-            
-            <button onClick={logout} className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">logout</button>
+            <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
+              <Link href="/albums" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Deezer</Link>
+            </div>
           </div>
-        </header>
+        </div>
 
         {/* main content goes here */}
 
