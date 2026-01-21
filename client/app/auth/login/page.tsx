@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AxiosError } from 'axios';
 import api from '../../../lib/api';
 //import { useAuthStore } from '../../../stores/auth';
 import { useAuth } from '../../../context/AuthContext';
@@ -40,15 +41,28 @@ export default function Signup() {
                 router.push('/dashboard');
             }
         }
-        catch (err: any) {
-            setError(err.response?.data?.msg || err.message);
+        catch (err: unknown) {
+            const error = err as AxiosError<{ msg: string }>;
+            setError(error.response?.data?.msg || error.message);
         }
     }
 
     const handleSpotifyLogin = async (e: React.FormEvent) => {
         e.preventDefault();
-        //const = await api.get('spotify/url/whatever')
-        console.log('Hey there');
+
+        try{
+            const res = await api.get('auth/oauth_login');
+            console.log('Logging in with Spotify: ', res.data);
+
+            if (res.status == 200) {
+                console.log('You are looged in with spotify');
+            } else {
+                console.log(error);
+            }
+        } catch (err: unknown) {
+            const error = err as AxiosError<{ message: string }>;
+            setError(error?.response?.data?.message || 'Failed to connect to Spotify');
+        }
     }
 
     return (
@@ -74,9 +88,8 @@ export default function Signup() {
             </form>
 
             {/* Spotify OAuth */}
-            <div className="items-center justify-center">
-                <h6 className="mb-3 text-sm font-normal text-gray-300 text-center">Or Login with</h6>
-
+            <h6 className="mb-3 text-sm font-normal text-gray-300 text-center">Or Login with</h6>
+            <form onSubmit={handleSpotifyLogin}>
                 <div className="mb-3">
                     <button
                         type="submit"
@@ -86,7 +99,7 @@ export default function Signup() {
                         <span>Spotify</span>
                     </button>
                 </div>
-            </div>
+            </form>
         </div>
     );
 }
