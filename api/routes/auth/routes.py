@@ -1,7 +1,11 @@
 from flask import request, redirect, url_for, session, g, jsonify
 from api.extensions import jwt, db, bcrypt
+from api.wsgi import app
 from api.models.models import User
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity, get_jwt
+import os
+import secrets, json, string
+from urllib.parse import urlencode
 from api.routes.auth import auth
 
 """@auth.route('/users', methods=['GET'])
@@ -16,7 +20,21 @@ def get_name():
         return jsonify({'msg': 'No user added yet'})
     else:
         return jsonify({'msg': 'User found', 'username': User.username})"""
-
+# OAuth providers config
+PROVIDERS = {
+    "spotify": {
+        "auth_url": "https://accounts.spotify.com/authorize",
+        "scope": "user-read-private user-read-email",
+    },
+    "deezer": {
+        "auth_url": "https://connect.deezer.com/oauth/auth.php",
+        "scope": None,  # Deezer often doesn’t need scopes
+    },
+    "audiomack": {
+        "auth_url": "https://www.audiomack.com/oauth/authorize",
+        "scope": "basic" or None,
+    }
+}
 
 # Register/Signup route
 @auth.route('/signup', methods=['POST'])
@@ -92,10 +110,49 @@ def login():
         return jsonify({'msg': 'Login failed'}), 401
 
 
+
+# Spotify API endpoints
+AUTH_URL = 'https://accounts.spotify.com/authorize'
+TOKEN_URL = 'https://accounts.spotify.com/api/token'
+ME_URL = 'https://api.spotify.com/v1/me'
+
 """Spotify authorization"""
-@auth.route('/spotify-login')
-def login_w_spotify():
-    return jsonify({'msg': 'Logged in with Spotify!'})
+@auth.route('/auth/login/<provider>', methods=['GET'])
+#@jwt_required()
+def oauth_login(provider):
+    # Client info
+    CLIENT_ID = os.getenv('CLIENT_ID')
+    CLIENT_SECRET = os.getenv('CLIENT_SECRET')
+    REDIRECT_URI = os.getenv('REDIRECT_URI')
+
+    if not CLIENT_ID or not CLIENT_SECRET or not REDIRECT_URI:
+        return jsonify({'error': 'Spotify client credentials are not set properly.'}), 500
+    
+    # providers config
+    config = PROVIDERS.get(provider)
+    if not config:
+        return jsonify({'error': 'Unsupported provider!'}), 400
+    
+    # According to https://github.com/kylepw/spotify-api-auth-examples
+    # we need to generate a random 'state' string to prevent CSRF forgery
+    state = ''.join(
+        secrets.choice(string.ascii_uppercase + string.digits) for _ in range(16)
+    )
+
+    # scope -> request authorization from the user
+    scope = 'user-read-private user-read-email'
+
+    authentication_request_params = {
+        'response_type': 'code',
+        'client_id': CLIENT_ID,
+        'redirect_uri': REDIRECT_URI,
+        'scope': scope,
+        'state': state,
+        'show_dialog': 'true'
+    }
+
+    auth_url = f'{AUTH_URL}/?{urlencode(authentication_request_params)}'
+    return jsonify({'auth_url': auth_url})
 
 # get the OAuth access_token
 def get_oauth_access_token():
