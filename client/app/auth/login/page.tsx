@@ -68,7 +68,7 @@ export default function Signup() {
     return (
         <div className="w-full max-w-sm mx-auto mt-20 px-4 py-6 bg-white dark:bg-neutral-900 p-6 rounded-lg shadow-md">
             <h2 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-gray-100">Welcome back! Login</h2>
-            <form onSubmit={handleOAuthLogin}>
+            <form onSubmit={handleLogin}>
                 {error && <p style={{ color: 'red' }}>{error}</p>}
                 <div className="mb-3">
                     <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="JianYang" autoComplete="given-name" required className="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-zinc-950 dark:text-gray-200 rounded-md p-3" />
@@ -89,7 +89,7 @@ export default function Signup() {
 
             {/* Spotify OAuth */}
             <h6 className="mb-3 text-sm font-normal text-gray-300 text-center">Or Login with</h6>
-            <form onSubmit={}>
+            <form onSubmit={handleOAuthLogin}>
                 <div className="mb-3">
                     <button
                         type="submit"
