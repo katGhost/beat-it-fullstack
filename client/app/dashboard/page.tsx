@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import Link from 'next/link';
-import AudioPlayback from '@/components/AudioPlaybackCard';
 
 
 export default function Dashboard() {
@@ -81,6 +80,9 @@ export default function Dashboard() {
           <div className="mx-auto px-4 py-2 flex justify-between items-center">
             {/* Links*/}
             <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
+              <Link href="/tracks" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Trending</Link>
+            </div>
+            <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
               <Link href="/tracks" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Tracks</Link>
             </div>
             <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
@@ -90,10 +92,7 @@ export default function Dashboard() {
               <Link href="/albums" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Albums</Link>
             </div>
             <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
-              <Link href="/albums" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Spotify</Link>
-            </div>
-            <div className="dark:hover:bg-neutral-950 px-4 py-2 rounded">
-              <Link href="/albums" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Deezer</Link>
+              <Link href="/local" className="text-md font-medium text-gray-500 hover:text-zinc-700 dark:text-gray-300 dark:hover:text-gray-300">Local</Link>
             </div>
           </div>
         </div>
