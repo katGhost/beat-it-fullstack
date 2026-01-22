@@ -51,16 +51,12 @@ def login():
     data = request.get_json() or {}
 
     # user input fields
-    username = data.get('username')
     email = data.get('email')
     password = data.get('password')
 
-    # print user details
-    print('Received data:', username , password)
-
     # get user if user in db
     # allow login not only by username, also by email
-    user = User.query.filter((User.username==username) | (User.email==email)).first()
+    user = User.query.filter(User.email==email).first()
 
     if not user:
         return jsonify({'msg': 'Invalid username or password'}), 401
